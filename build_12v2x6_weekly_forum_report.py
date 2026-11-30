@@ -1662,16 +1662,22 @@ keyword_search_aliases = {
     'VGA 12+4PIN OCP Dongle': 'VGA 12+4PIN 過電流保護轉接線、VGA 12+4PIN OCP Dongle、Super Flower OCP Dongle、振華 OCP 轉接線、振華顯卡過流保護轉接線',
     'XTREME Power Guard': 'XTREME Power Guard、Xtreme Power Guard、XPG CORE REACTOR III／CORE REACTOR III Gold、XPG 12V-2x6 current monitoring',
 }
+reddit_accessory_accident_aliases = (
+    'Lian Li Strimer、Strimer Wireless、Wireless Strimer、12+4-pin extension cable、'
+    '12V-2x6 RGB cable、發光延長線、RGB 電源延長線'
+)
 reddit_required_query_lanes = (
     '產品全名與別名（Relevance＋New）',
     '廠牌＋完整 PSU／線材型號（Relevance＋New）',
     '廠牌＋保護功能描述（per-pin／temperature sensor／auto shutoff）',
     '12V-2x6／12VHPWR＋事故詞（melted／burnt／smoking／arcing）',
+    '第三方延長線／燈效線＋事故詞（Lian Li Strimer／Strimer Wireless／12+4-pin extension／RGB cable）',
     '高風險詞（5090／RMA／0A／broken pin／current imbalance）',
     '裝機規格＋完整 PSU 型號＋告警／換線詞（beeping／alarm／stress test／swapped cable／saved）',
-    'r/MSI_Gaming／r/ThermalGrizzly／r/pcmasterrace／r/buildapc／r/ASUSROG／r/nvidia／r/lianli／r/PcBuild／r/watercooling 依時間檢視最新貼文',
+    'r/MSI_Gaming／r/ThermalGrizzly／r/pcmasterrace／r/buildapc／r/ASUSROG／r/nvidia／r/lianli／r/gigabytegaming／r/PcBuild／r/watercooling 依時間檢視最新貼文',
     '裝機展示／機殼改裝文的內文末段與規格表抽查',
     '目標 subreddit 貼文頁的「相關貼文」與 New 清單交叉檢視（補捉標題未含產品名的討論）',
+    '發現跨版轉貼時追查原始討論串，兩邊留言分開核讀後以同一事故合併',
     'Comments 分頁',
 )
 reddit_discovery_audit = [
@@ -3678,6 +3684,15 @@ rows.extend([
     },
     {
         'date': '2026-11-28', 'source': 'Reddit', 'keyword': 'WireView',
+        'keywords': ['WireView', 'GPU Safeguard', 'PinProtect／PinProtect+'],
+        'match': '轉貼主文＋完整 15 則留言＋原始串產品相關分支',
+        'title': '🔥 Lian Li Wireless Strimer 12+4-pin 與 RTX 5090 接頭熔毀',
+        'summary': '發文者表示自 2025 年 3 月起使用 Lian Li Wireless Strimer 12+4-pin，搭配最高 600W 的 Gigabyte AORUS RTX 5090 XTREME WATERFORCE。事故中 Strimer 線材與顯示卡端接頭均出現嚴重熱損／熔毀，顯示卡無法運作；空氣品質監測器偵測到異常微粒後，他關機並拔除電源。',
+        'comments': 'r/gigabytegaming 轉貼的 15 則留言已全部讀取；另追查 r/lianli 原始串的產品相關分支與原發文者後續。原發文者確認使用新版 Wireless 12+4-pin 並已提出客服案件，尚未公布最終處理結果。-jonnyGURU- 認為高功耗 12V-2x6 應避免延長線，建議把 Strimer 燈效改裝到既有電源線；其他留言則肯定 WireView Pro 2 的逐 pin 監控與異常自動關機，也正面看待 MSI、CORSAIR PSU 內建逐 pin 監控的方向。這些評價證明保護功能獲得使用者肯定，但本案沒有使用這些功能介入，不能視為本次熔毀的保護實測；熔毀根因仍未確認。',
+        'url': 'https://www.reddit.com/r/gigabytegaming/comments/1y7rqdq/warning_lian_li_wireless_strimer_124pin_cable/'
+    },
+    {
+        'date': '2026-11-28', 'source': 'Reddit', 'keyword': 'WireView',
         'keywords': ['WireView', 'GPU Safeguard'], 'match': '主文＋25 則留言中的全部產品相關分支',
         'title': 'WireView Pro II Wired 安裝與壓力測試：外接顯示、探棒及逐 pin 差值討論',
         'summary': '英國使用者安裝 WireView Pro II Wired，肯定做工、配件與即插即用；以 RTX 5090／Enermax EGN1200P 壓力測試約 45 分鐘未見警報，並把兩支外接溫度探棒放在 GPU 接頭旁與顯示卡下方環境位置。這是單一系統測試。',
@@ -3713,6 +3728,8 @@ rows.extend([
 reddit_discovery_audit.extend([
     ('WireView Pro II 即時顯示', 'https://www.reddit.com/r/ThermalGrizzly/comments/1y88sys/wireview_pro_2_ftw_2026/', '納入', '相關貼文與 New 清單交叉檢視；完整核讀 17 則留言與巢狀回覆'),
     ('WireView Noctua 變色與斷線', 'https://www.reddit.com/r/ThermalGrizzly/comments/1y7hohk/wireview_pro_ii_noctua_edition_strange/', '納入', '症狀詞與相關貼文交叉找到；完整核讀 4 則留言及官方回覆'),
+    ('Lian Li Strimer RTX 5090 熔毀', 'https://www.reddit.com/r/gigabytegaming/comments/1y7rqdq/warning_lian_li_wireless_strimer_124pin_cable/', '納入', '完整核讀轉貼 15 則留言，並追查 r/lianli 原始串的產品相關分支與原發文者後續'),
+    ('Lian Li Strimer 同案原始串', 'https://www.reddit.com/r/lianli/comments/1y7rq16/warning_lian_li_wireless_strimer_124pin_cable/', '合併', '與 r/gigabytegaming 為同一事故；原始串產品相關分支提供 WireView 與 PSU 內建逐 pin 監控評價'),
     ('WireView Wired 使用心得', 'https://www.reddit.com/r/ThermalGrizzly/comments/1y73qe5/very_happy_with_the_wireview_pro_2_wired/', '納入', 'New 清單補收；核讀全部產品相關留言分支'),
     ('CORSAIR 保護方案選購', 'https://www.reddit.com/r/Corsair/comments/1y40qzp/rm1000x_2024_vs_rm1000e_2026_vs_hx1000i_2023/', '納入', '完整型號與 subreddit New 清單找到；完整核讀 8 則留言'),
     ('WireView 單路 0A', 'https://www.reddit.com/r/ThermalGrizzly/comments/1xwtp4n/pin_6_reported_little_to_no_amp_while_it_was/', '納入', 'pin 6 接近 0A，原發文者重新插妥後恢復；全部可見回覆已展開'),
@@ -3734,6 +3751,11 @@ comment_review_audit.update({
     canonical_url('https://www.reddit.com/r/ThermalGrizzly/comments/1y7hohk/wireview_pro_ii_noctua_edition_strange/'): {
         'status': '完整', 'complete': True, 'reviewed_at': '2026-11-30',
         'scope': '主文、全部 4 則留言、原發文者移除後回覆及 Thermal Grizzly 官方回覆',
+        'op_followup_checked': True, 'resolution': '未確認',
+    },
+    canonical_url('https://www.reddit.com/r/gigabytegaming/comments/1y7rqdq/warning_lian_li_wireless_strimer_124pin_cable/'): {
+        'status': '轉貼完整；原始串產品相關分支已讀', 'complete': False, 'reviewed_at': '2026-11-30',
+        'scope': 'r/gigabytegaming 轉貼主文與全部 15 則留言；r/lianli 原始串 501 則留言中的產品相關分支、-jonnyGURU- 留言及原發文者後續，未宣稱完整核讀 501 則',
         'op_followup_checked': True, 'resolution': '未確認',
     },
     canonical_url('https://www.reddit.com/r/ThermalGrizzly/comments/1y73qe5/very_happy_with_the_wireview_pro_2_wired/'): {
@@ -3877,6 +3899,7 @@ ISSUE_TAG_RULES = [
 ISSUE_TAG_OVERRIDES = {canonical_url(url): tags for url, tags in [
     ('https://www.reddit.com/r/ThermalGrizzly/comments/1y88sys/wireview_pro_2_ftw_2026/', ['電流差距疑慮', '線圈聲個案', '量測差異未驗證']),
     ('https://www.reddit.com/r/ThermalGrizzly/comments/1y7hohk/wireview_pro_ii_noctua_edition_strange/', ['🔥 疑似接頭熱損／變色', '顯示卡斷線／風扇全速', '故障日誌未記錄', '待客服判定']),
+    ('https://www.reddit.com/r/gigabytegaming/comments/1y7rqdq/warning_lian_li_wireless_strimer_124pin_cable/', ['🔥 接頭燒損／熔毀', '顯示卡無法運作', '延長線事故', '客服處理中', '原因未確認']),
     ('https://www.reddit.com/r/ThermalGrizzly/comments/1y73qe5/very_happy_with_the_wireview_pro_2_wired/', ['逐 pin 顯示差異', '量測精度疑慮', '額外接頭疑慮']),
     ('https://www.techpowerup.com/forums/threads/cps-pccooler-ys1200.349316/', ['歷史端子變色', '電壓判讀誤區', '原因未確認']),
     ('https://www.reddit.com/r/Corsair/comments/1y40qzp/rm1000x_2024_vs_rm1000e_2026_vs_hx1000i_2023/', ['產品名稱混淆', '價格／選購疑慮', '實際觸發資料不足']),
@@ -4575,7 +4598,7 @@ pm_weekly_updates = {
 # 2026-11-30 本次新增評價。重新指定，避免把前週的 New! 內容誤標成本週。
 pm_weekly_updates = {
     'WireView': {
-        'pros': 'Reddit 兩名使用者重視 WireView Pro II 可在遊戲時直接顯示六路電流，不必切換 HWiNFO；Wired 版使用者也肯定做工、安裝配件與外接探棒，45 分鐘壓力測試未告警。補收的 Hardwareluxx 長篇實測中，390～410W 時六路約 5～6A、450W 時約 5.9～6.7A；把單路門檻降至 2A 後，聲音警報能正常觸發與解除。這些都是單機結果。',
+        'pros': 'Reddit 兩名使用者重視 WireView Pro II 可在遊戲時直接顯示六路電流，不必切換 HWiNFO；Wired 版使用者也肯定做工、安裝配件與外接探棒，45 分鐘壓力測試未告警。補收的 Hardwareluxx 長篇實測中，390～410W 時六路約 5～6A、450W 時約 5.9～6.7A；把單路門檻降至 2A 後，聲音警報能正常觸發與解除。Lian Li Strimer 熔毀討論中，使用者主動推薦 WireView Pro 2 的逐 pin 監控與異常自動關機，顯示這類保護功能獲得正面肯定；但它沒有參與本次事故，不能當成本案保護實測。',
         'cons': '一名 Noctua Edition Reversed 使用者看到接頭附近深色變色，並遇到顯示卡斷線、風扇全速、WireView 0W，但故障日誌沒有記錄；移除後不再斷線，官方表示照片不足以確認熱損，待客服判定。其他使用者回報線圈聲，或安裝 WireView 後顯示的六路差距比 MSI PSU 大；目前都缺同條件儀器驗證。Hardwareluxx 評測另指出軟體記錄缺清楚時間戳、探棒不能命名、無直接警報測試、體積與理線負擔較大。',
         'actions': 'P0：裝置在顯示 0W、USB／GPU 斷線或重啟前後都應保存故障前後資料，並在疑似熱損時提供明確停用與 RMA 流程。P1：公開逐 pin 精度、取樣與插入電阻測試，讓使用者能解釋 WireView 與 PSU 遙測差異；補上可搜尋的時間戳、探棒命名、警報測試及軟體內建事件匯出。P2：降低 Wired 版理線與體積負擔。',
         'sources': [
@@ -4583,6 +4606,15 @@ pm_weekly_updates = {
             ('Wired 版安裝與逐 pin 比較', 'https://www.reddit.com/r/ThermalGrizzly/comments/1y73qe5/very_happy_with_the_wireview_pro_2_wired/'),
             ('即時顯示與退貨經驗', 'https://www.reddit.com/r/ThermalGrizzly/comments/1y88sys/wireview_pro_2_ftw_2026/'),
             ('Hardwareluxx 長篇使用者評測', 'https://www.hardwareluxx.de/community/threads/hardwareluxx-lesertest-minimii-testet-den-wireview-pro-2.1383598/'),
+            ('Strimer 熔毀事故中的保護功能肯定', 'https://www.reddit.com/r/lianli/comments/1y7rq16/warning_lian_li_wireless_strimer_124pin_cable/'),
+        ],
+    },
+    'GPU Safeguard': {
+        'pros': 'Lian Li Strimer 熔毀討論的巢狀回覆正面看待 MSI PSU 內建逐 pin 監控，反映使用者肯定把監控與保護直接整合在 PSU 的方向，並視為高功耗顯示卡的安全功能。',
+        'cons': '本案使用的是 Lian Li 延長線，沒有搭配 MSI GPU Safeguard／GPU Safeguard+，因此只支持使用者認同，不能證明其在本次事故中曾偵測、降載或關機。',
+        'actions': 'P1：持續公開實際告警、降載／關機與事故後事件記錄案例，讓「使用者認同整合式保護」進一步轉化為可驗證的保護效果。',
+        'sources': [
+            ('Strimer 熔毀事故中的內建逐 pin 監控評價', 'https://www.reddit.com/r/lianli/comments/1y7rq16/warning_lian_li_wireless_strimer_124pin_cable/'),
         ],
     },
     'ThermalProtect': {
@@ -4594,11 +4626,12 @@ pm_weekly_updates = {
         ],
     },
     'PinProtect／PinProtect+': {
-        'pros': 'RM1000e 的 PinProtect 名稱進入選購比較，顯示使用者會把 PSU 內建逐 pin 保護納入價格評估；留言也把 PinProtect+ PSU 視為不需外接監控器的選項。',
+        'pros': 'RM1000e 的 PinProtect 名稱進入選購比較，顯示使用者會把 PSU 內建逐 pin 保護納入價格評估；留言也把 PinProtect+ PSU 視為不需外接監控器的選項。Lian Li Strimer 熔毀討論的回覆另正面看待 CORSAIR PSU 內建逐 pin 監控，顯示整合式保護方向獲得使用者肯定。',
         'cons': '討論中多次把 PinProtect 與獨立 ThermalProtect 線材混為一談，而且沒有任何擁有者提供真實異常觸發、警告或切斷紀錄；目前只能確認市場認知與選購需求，不能確認實際保護效果。',
         'actions': 'P1：統一 PinProtect、PinProtect+ 與 ThermalProtect 的命名層級，提供各 PSU 型號對照、逐 pin 門檻、警告／切斷流程及可匯出事件紀錄；零售頁不要只用「12V-2x6 保護」統稱。',
         'sources': [
             ('CORSAIR 保護名稱與 PSU 選購比較', 'https://www.reddit.com/r/Corsair/comments/1y40qzp/rm1000x_2024_vs_rm1000e_2026_vs_hx1000i_2023/'),
+            ('Strimer 熔毀事故中的內建逐 pin 監控評價', 'https://www.reddit.com/r/lianli/comments/1y7rq16/warning_lian_li_wireless_strimer_124pin_cable/'),
         ],
     },
 }
@@ -4789,6 +4822,7 @@ version_history = [
     ('v1.2', V12_UPDATED_AT, '新增 Hardwareluxx、ComputerBase、PCGH Extreme 與 Overclockers UK 四個論壇來源。'),
 ]
 update_log = [
+    ('2026-11-30', 'Reddit 漏收修正：補收 r/gigabytegaming 的 Lian Li Wireless Strimer 12+4-pin／RTX 5090 熔毀轉貼，完整讀取轉貼 15 則留言，並追查 r/lianli 原始串的產品相關分支與原發文者後續。使用者明確肯定 WireView Pro 2 的逐 pin 監控／異常自動關機，以及 MSI、CORSAIR PSU 內建逐 pin 監控的設計方向；列為正面產品評價，但不寫成本案保護實測。搜尋新增 Strimer／燈效延長線事故詞、r/gigabytegaming 時間序檢視及跨版轉貼追查規則；熔毀根因與客服結果仍未確認。'),
     ('2026-11-30', 'Reddit：以 Chrome 新版介面交叉檢視 r/ThermalGrizzly／r/Corsair 的 New、相關貼文、完整型號與症狀詞，新增 4 篇唯一討論。完整核讀 17 則、4 則與 8 則留言樹；25 則 Wired 使用心得則核讀全部產品相關分支，另有 2 個離題清潔分支未展開並明確標示。新增重點包括 Noctua Edition 接頭疑似熱損／變色與顯示卡斷線（官方尚未確認熱損）、即時逐 pin 顯示價值、線圈聲個案、WireView／PSU 讀值差異，以及 ThermalProtect／PinProtect 名稱混淆。'),
     ('2026-11-30', 'TechPowerUp：登入 Chrome 搜尋正常；完整核讀 PCCooler YS1200 串 22 則貼文，本週新樓層說明 11.7～11.8V 電壓讀值不能判定六路電流集中，並補入使用者先前轉接線端子變暗的歷史案例，原因未確認。Hardwareluxx：補收 11 月 16 日 WireView Pro II Wired 使用者評測，展開全部 9 個折疊段落並讀取 3 則回覆；納入逐 pin 數值、警報測試、軟體記錄與機構問題。'),
     ('2026-11-30', 'Tom’s Hardware、Overclockers UK、PCGH Extreme、Chiphell、NGA玩家社區與百度貼吧依既定產品名、完整型號、在地用語及燒毀／熔毀事故詞補查，未找到可新增且已完整核讀的唯一產品討論。ComputerBase 新 HX1200i 討論已完整核讀 8 則貼文，但內容為一般多軌 OCP 觸發，未涉及追蹤產品，故不納入；搜尋空白不解讀為沒有討論。'),
@@ -4968,9 +5002,9 @@ section{{margin:20px 0;scroll-margin-top:16px}} h2{{font-size:17px;border-left:4
 <div class="note">本次問題標籤已逐筆讀取主文與可見留言後人工覆核；只有來源明確提到的問題才標示。Reddit 另區分「完整留言樹」與「待補讀深層回覆」：只有逐層開啟所有可見「其他／更多回覆」且檢查原發文者後續，才標示完整。驗證頁、空白頁或只有一般規格／風險討論者不把推測寫成故障；「—」表示本筆未讀到可確認的產品問題，不代表產品絕對沒有問題。</div><div class="tblbox"><table id="detailTable"><thead><tr><th>發文日期（新到舊）</th><th>來源</th><th>關鍵字</th><th>命中位置</th><th>標題</th><th>問題標籤</th><th>留言核讀</th><th>主文內容（發生什麼）</th><th>留言結論／使用者評價</th><th>連結</th></tr></thead><tbody>{detail}</tbody></table></div>
 <div class="load-more-row"><button type="button" id="loadMoreBtn" class="load-more-btn" hidden>顯示更多</button></div></section>
 <div class="tabs"><a class="tab" href="#weekly-focus">本週焦點</a><a class="tab" href="#overview">重點觀察</a><a class="tab" href="#details">搜尋結果明細</a></div>
-<section class="muted"><h2>六、搜尋來源狀態</h2><ul><li>Reddit：納入 {sum(r['source']=='Reddit' for r in rows)} 篇唯一討論串；最新可核對結果為 {latest_reddit_date}。相較前版新增／補收 {new_reddit_total_count} 篇，其中 {new_reddit_complete_count} 篇完成全部可見留言樹；Wired 使用心得另完成全部產品相關分支，2 個離題清潔分支未展開。新增內容涵蓋疑似接頭熱損／變色與斷線、即時逐 pin 顯示、線圈聲個案、量測差異及 CORSAIR 產品名稱混淆。</li><li>Tom's Hardware Forums：納入 {sum(r['source']=="Tom's Hardware Forums" for r in rows)} 筆；補查前版後產品名、完整型號與事故詞，未找到可新增且已完整核讀的唯一產品討論。</li><li>TechPowerUp Forums：納入 {sum(r['source']=='TechPowerUp Forums' for r in rows)} 筆；登入 Chrome 搜尋正常；完整核讀 YS1200 串 22 則貼文，新增電壓讀值判讀與歷史端子變色案例，原因未確認。</li><li>ComputerBase Forum：納入 {sum(r['source']=='ComputerBase Forum' for r in rows)} 筆；完整核讀新 HX1200i 討論 8 則貼文，因僅涉及一般多軌 OCP、未涉及追蹤產品而不新增。</li><li>Hardwareluxx Forum：納入 {sum(r['source']=='Hardwareluxx Forum' for r in rows)} 筆；補收 WireView Pro II Wired 長篇使用者評測，展開全部 9 個折疊段落並讀取 3 則回覆。</li><li>Overclockers UK Forums：納入 {sum(r['source']=='Overclockers UK Forums' for r in rows)} 筆；補查前版後公開可讀結果，本期未新增。</li><li>PC Games Hardware Extreme：納入 {sum(r['source']=='PC Games Hardware Extreme' for r in rows)} 筆；補查前版後產品名、型號與事故詞，本期未新增。</li><li>NGA玩家社區：納入 {sum(r['source']=='NGA玩家社區' for r in rows)} 筆；以產品名、在地稱呼及事故詞補查，未取得可新增且可完整核讀的唯一討論；不把空白結果推論為沒有討論。</li><li>Chiphell：納入 {sum(r['source']=='Chiphell' for r in rows)} 筆；以相同原則補查，未取得可新增且可完整核讀的唯一討論。</li><li>百度貼吧：納入 {sum(r['source'].startswith('百度貼吧') for r in rows)} 筆；以產品名、在地稱呼及事故詞補查，本期未取得可新增且可完整核讀的唯一討論。</li></ul></section>
+<section class="muted"><h2>六、搜尋來源狀態</h2><ul><li>Reddit：納入 {sum(r['source']=='Reddit' for r in rows)} 篇唯一討論串；最新可核對結果為 {latest_reddit_date}。相較前版新增／補收 {new_reddit_total_count} 篇，其中 {new_reddit_complete_count} 篇完成全部可見留言樹；Wired 使用心得另完成全部產品相關分支，2 個離題清潔分支未展開。Strimer 熔毀案已完整核讀轉貼 15 則留言，並追查原始串產品相關分支與原發文者後續；原始串共 501 則留言，未宣稱全部核讀。新增內容涵蓋確認的 Strimer／RTX 5090 接頭熔毀、使用者對 WireView 與 PSU 內建逐 pin 保護的正面評價、疑似接頭熱損／變色與斷線、即時逐 pin 顯示、線圈聲個案、量測差異及 CORSAIR 產品名稱混淆。</li><li>Tom's Hardware Forums：納入 {sum(r['source']=="Tom's Hardware Forums" for r in rows)} 筆；補查前版後產品名、完整型號與事故詞，未找到可新增且已完整核讀的唯一產品討論。</li><li>TechPowerUp Forums：納入 {sum(r['source']=='TechPowerUp Forums' for r in rows)} 筆；登入 Chrome 搜尋正常；完整核讀 YS1200 串 22 則貼文，新增電壓讀值判讀與歷史端子變色案例，原因未確認。</li><li>ComputerBase Forum：納入 {sum(r['source']=='ComputerBase Forum' for r in rows)} 筆；完整核讀新 HX1200i 討論 8 則貼文，因僅涉及一般多軌 OCP、未涉及追蹤產品而不新增。</li><li>Hardwareluxx Forum：納入 {sum(r['source']=='Hardwareluxx Forum' for r in rows)} 筆；補收 WireView Pro II Wired 長篇使用者評測，展開全部 9 個折疊段落並讀取 3 則回覆。</li><li>Overclockers UK Forums：納入 {sum(r['source']=='Overclockers UK Forums' for r in rows)} 筆；補查前版後公開可讀結果，本期未新增。</li><li>PC Games Hardware Extreme：納入 {sum(r['source']=='PC Games Hardware Extreme' for r in rows)} 筆；補查前版後產品名、型號與事故詞，本期未新增。</li><li>NGA玩家社區：納入 {sum(r['source']=='NGA玩家社區' for r in rows)} 筆；以產品名、在地稱呼及事故詞補查，未取得可新增且可完整核讀的唯一討論；不把空白結果推論為沒有討論。</li><li>Chiphell：納入 {sum(r['source']=='Chiphell' for r in rows)} 筆；以相同原則補查，未取得可新增且可完整核讀的唯一討論。</li><li>百度貼吧：納入 {sum(r['source'].startswith('百度貼吧') for r in rows)} 筆；以產品名、在地稱呼及事故詞補查，本期未取得可新增且可完整核讀的唯一討論。</li></ul></section>
 <div class="tabs"><a class="tab" href="#weekly-focus">本週焦點</a><a class="tab" href="#overview">重點觀察</a><a class="tab" href="#details">搜尋結果明細</a></div>
-<section class="muted"><h2>七、Reddit 精確度與廣度確認</h2><ul><li><b>範圍：</b>以 {period_start_label}～{period_end_label} 為日期界線，交叉查找產品全名、常見拼法、完整 PSU／顯示卡／線材型號、配件料號、per-pin／telemetry／NTC／thermistor／保護功能詞、12V-2x6／12VHPWR 事故語句，以及標題沒有產品名的主文與留言。</li><li><b>固定查詢線：</b>{escape('；'.join(reddit_required_query_lanes))}。本次另把目標 subreddit 的 New 清單、貼文頁「相關貼文」、裝機展示內文與完整 PSU 型號列為固定交叉檢視來源。</li><li><b>本次覆蓋稽核：</b>相較前版新增／補收 {new_reddit_total_count} 篇 Reddit 唯一討論；{new_reddit_complete_count}／{new_reddit_total_count} 篇完成全部可見回覆與原發文者後續檢查。Wired 使用心得完成全部產品相關分支，另有 2 個離題清潔分支未展開並明確揭露。</li><li><b>降低漏網：</b>症狀詞與相關貼文找到標題未寫故障關鍵字的 Noctua Edition 變色／斷線案；subreddit New 清單補收 Wired 使用心得；完整 PSU 型號找到 CORSAIR 選購與產品名稱更正。</li><li><b>精確度：</b>Noctua Edition 個案只標示「疑似熱損／變色」：留言者認為像燒痕，但 Thermal Grizzly 官方表示照片不足以確認；移除後斷線停止也不等於已證明 WireView 為根因。量測差異與線圈聲均明確標示為個別回報。</li><li><b>限制：</b>Reddit 公開 JSON 回傳 403，因此以 Chrome 新版 Reddit 可見頁面為準；留言摘要只代表本次實際展開並讀取的範圍，不把搜尋空白推論為沒有討論。</li></ul></section>
+<section class="muted"><h2>七、Reddit 精確度與廣度確認</h2><ul><li><b>範圍：</b>以 {period_start_label}～{period_end_label} 為日期界線，交叉查找產品全名、常見拼法、完整 PSU／顯示卡／線材型號、配件料號、per-pin／telemetry／NTC／thermistor／保護功能詞、12V-2x6／12VHPWR 事故語句、Strimer／燈效延長線事故詞，以及標題沒有產品名的主文與留言。</li><li><b>固定查詢線：</b>{escape('；'.join(reddit_required_query_lanes))}。本次另把目標 subreddit 的 New 清單、貼文頁「相關貼文」、裝機展示內文、完整 PSU 型號及跨版轉貼的原始討論串列為固定交叉檢視來源。</li><li><b>本次覆蓋稽核：</b>相較前版新增／補收 {new_reddit_total_count} 篇 Reddit 唯一討論；{new_reddit_complete_count}／{new_reddit_total_count} 篇完成全部可見回覆與原發文者後續檢查。Wired 使用心得完成全部產品相關分支，另有 2 個離題清潔分支未展開；Strimer 熔毀轉貼完整核讀 15 則留言，原始串則只核讀產品相關分支與原發文者後續，未宣稱完整 501 則。</li><li><b>降低漏網：</b>新增 Lian Li Strimer／Wireless Strimer／12+4-pin extension／RGB cable 等事故詞、r/gigabytegaming 時間序檢視，以及「轉貼必追原始串」規則；症狀詞與相關貼文另找到標題未寫故障關鍵字的 Noctua Edition 變色／斷線案，完整 PSU 型號找到 CORSAIR 選購與產品名稱更正。</li><li><b>精確度：</b>Strimer 案只確認線材與 GPU 接頭熔毀、顯示卡無法運作及客服處理中，不推測根因；留言對 WireView 自動關機與 MSI／CORSAIR 內建逐 pin 監控的肯定列為正面產品評價，但不寫成本案保護實測。Noctua Edition 個案仍只標示「疑似熱損／變色」，量測差異與線圈聲也明確標示為個別回報。</li><li><b>限制：</b>Reddit 公開 JSON 回傳 403，因此以 Chrome 新版 Reddit 可見頁面為準；留言摘要只代表本次實際展開並讀取的範圍，不把搜尋空白推論為沒有討論。</li></ul></section>
 <div class="tabs"><a class="tab" href="#weekly-focus">本週焦點</a><a class="tab" href="#overview">重點觀察</a><a class="tab" href="#details">搜尋結果明細</a></div>
 <section class="revision-history"><h2>版本紀錄（架構變動）</h2><div class="note" style="margin-top:0">只記錄新增論壇來源、新增／調整追蹤關鍵字、版型或篩選功能調整這類架構層級變動；逐次的查核與新增明細請見下方「內容更新紀錄」。</div><ul>{version_history_rows}</ul></section>
 <section class="revision-history"><h2>內容更新紀錄</h2><div class="note" style="margin-top:0">記錄每次查核實際跑了哪些來源／關鍵字、找到並新增了什麼；不對應版本號，同一版本號下可能有多筆更新紀錄。</div><ul>{update_log_rows}</ul></section>
